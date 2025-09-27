@@ -1,0 +1,84 @@
+[gd_scene load_steps=16 format=3 uid="uid://d1pccmjqvd4sm"]
+
+[ext_resource type="Shader" uid="uid://bhno4ys1oayec" path="res://shader1.gdshader" id="1_a202f"]
+[ext_resource type="FastNoiseLite" uid="uid://ch7pojxdib1ky" path="res://new_fast_noise_lite.tres" id="2_noarx"]
+[ext_resource type="Shader" uid="uid://cf16awyn2nkm8" path="res://grid.gdshader" id="3_a0tk4"]
+[ext_resource type="Shader" uid="uid://dgim112ipcs26" path="res://Circle-Select.gdshader" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://bb4jihsd8vc3i" path="res://star_orbit_manager.gd" id="5_i5arm"]
+[ext_resource type="PackedScene" uid="uid://rv0q3aa04q3l" path="res://orbit.tscn" id="6_wc5p8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a0tk4"]
+noise = ExtResource("2_noarx")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r3fl7"]
+as_normal_map = true
+noise = ExtResource("2_noarx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+render_priority = 0
+shader = ExtResource("1_a202f")
+shader_parameter/noise = SubResource("NoiseTexture2D_a0tk4")
+shader_parameter/normal_map = SubResource("NoiseTexture2D_r3fl7")
+shader_parameter/height_scale = 0.235
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jka67"]
+material = SubResource("ShaderMaterial_r3fl7")
+subdivide_width = 64
+subdivide_depth = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jka67"]
+render_priority = 0
+shader = ExtResource("3_a0tk4")
+shader_parameter/grid_spacing = 10.0
+shader_parameter/grid_line_width = 0.1
+shader_parameter/grid_colour = Vector4(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
+material = SubResource("ShaderMaterial_jka67")
+size = Vector2(100, 100)
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="SphereMesh" id="SphereMesh_jsk3o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5arm"]
+render_priority = 0
+shader = ExtResource("4_r3fl7")
+shader_parameter/divisions = 5.0
+shader_parameter/ring_space_depth = 0.495
+shader_parameter/ring_col = Vector4(1, 1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wc5p8"]
+material = SubResource("ShaderMaterial_i5arm")
+height = 0.01
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0511212, 0.0400351, -0.000863671)
+visible = false
+mesh = SubResource("PlaneMesh_jka67")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.149227, 0.421823, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.287, 0, 0, 0, 1, 0.0150146, 0, -0.014081)
+visible = false
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.967121, 0.254315, 0, -0.254315, 0.967121, 0, 0.555108, 2.58852)
+
+[node name="Star" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_jsk3o")
+
+[node name="Star Equator" type="MeshInstance3D" parent="Star"]
+transform = Transform3D(1.005, 0, 0, 0, 1.005, 0, 0, 0, 1.005, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wc5p8")
+skeleton = NodePath("../..")
+
+[node name="Star Orbit Manager" type="Node3D" parent="Star"]
+script = ExtResource("5_i5arm")
+
+[node name="Orbit" parent="Star/Star Orbit Manager" instance=ExtResource("6_wc5p8")]

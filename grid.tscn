@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://csl20wp1c3y86"]
+
+[ext_resource type="Shader" uid="uid://cnh4bw04pc5ym" path="res://grid2.gdshader" id="1_ebq2e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65i6o"]
+shader = ExtResource("1_ebq2e")
+
+[node name="Grid" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_65i6o")
+offset_right = 600.0
+offset_bottom = 400.0

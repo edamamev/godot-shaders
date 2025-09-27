@@ -1,0 +1,6 @@
+[gd_resource type="FastNoiseLite" format=3 uid="uid://ch7pojxdib1ky"]
+
+[resource]
+seed = 1475
+frequency = 0.0041
+offset = Vector3(181.82, 121.21, -30.3)
